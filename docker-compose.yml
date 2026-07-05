@@ -3,7 +3,7 @@
 # Stop & keep data:                          docker compose down
 # Stop & wipe data:                          docker compose down -v
 #
-# Profiles: all (all services) | fds (only postgres) | seengeem (postgres + minio)
+# Profiles: all (all services) | fds (only postgres) | seengeem (postgres + minio) | e-sport (only postgres)
 # (COMPOSE_PROFILES in .env controls the default `up` set.)
 
 name: devinfra
@@ -12,7 +12,7 @@ services:
   # ───────────────────────── Databases ─────────────────────────
   postgres:
     image: paradedb/paradedb:latest
-    profiles: [all, fds, seengeem]
+    profiles: [all, fds, seengeem, e-sport]
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -35,7 +35,7 @@ services:
   # what makes DB provisioning survive existing volumes — ./initdb only runs once.
   postgres-init:
     image: paradedb/paradedb:latest
-    profiles: [all, fds, seengeem]
+    profiles: [all, fds, seengeem, e-sport]
     restart: "no"
     depends_on:
       postgres:

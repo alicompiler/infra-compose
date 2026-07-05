@@ -18,6 +18,10 @@ WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'fds')\gexec
 SELECT 'CREATE DATABASE seengeem'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'seengeem')\gexec
 
+-- e-sport database (name has a hyphen, so the identifier is double-quoted).
+SELECT 'CREATE DATABASE "e-sport"'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'e-sport')\gexec
+
 -- Keycloak: dedicated role + database inside the shared instance.
 SELECT format('CREATE ROLE keycloak LOGIN PASSWORD %L', :'kc_pw')
 WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'keycloak')\gexec

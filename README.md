@@ -19,9 +19,10 @@ Start only what you need with profiles:
 docker compose --profile all up -d        # everything
 docker compose --profile fds up -d        # only postgres
 docker compose --profile seengeem up -d   # postgres + minio
+docker compose --profile e-sport up -d    # only postgres
 ```
 
-Profiles: `all` (all services) · `fds` (only postgres) · `seengeem` (postgres + minio)
+Profiles: `all` (all services) · `fds` (only postgres) · `seengeem` (postgres + minio) · `e-sport` (only postgres)
 
 All credentials, ports, and the default profile set live in `.env`. Edit there.
 
@@ -29,7 +30,7 @@ All credentials, ports, and the default profile set live in `.env`. Edit there.
 
 | Service            | Profile  | Connect / URL                          | Credentials (default)        |
 |--------------------|----------|----------------------------------------|------------------------------|
-| **Postgres** (ParadeDB) | all, fds, seengeem | `localhost:5432`        | `dev` / `dev`, db `app`      |
+| **Postgres** (ParadeDB) | all, fds, seengeem, e-sport | `localhost:5432` | `dev` / `dev`, db `app`      |
 | **MongoDB**        | all      | `localhost:27017`                      | `dev` / `dev`                |
 | **Redis**          | all      | `localhost:6379`                       | password `dev`               |
 | **Typesense**      | all      | `http://localhost:8108`                | API key `devkey`             |
