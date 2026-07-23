@@ -22,6 +22,15 @@ WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'seengeem')\gexec
 SELECT 'CREATE DATABASE "e-sport"'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'e-sport')\gexec
 
+-- epp database.
+SELECT 'CREATE DATABASE epp'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'epp')\gexec
+
+-- epp: `rag` schema (connect into the epp DB, then switch back to postgres).
+\connect epp
+CREATE SCHEMA IF NOT EXISTS rag;
+\connect postgres
+
 -- Keycloak: dedicated role + database inside the shared instance.
 SELECT format('CREATE ROLE keycloak LOGIN PASSWORD %L', :'kc_pw')
 WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'keycloak')\gexec

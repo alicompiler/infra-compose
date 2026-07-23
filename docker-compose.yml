@@ -3,7 +3,7 @@
 # Stop & keep data:                          docker compose down
 # Stop & wipe data:                          docker compose down -v
 #
-# Profiles: all (all services) | fds (only postgres) | seengeem (postgres + minio) | e-sport (only postgres)
+# Profiles: all (all services) | fds (only postgres) | seengeem (postgres + minio) | e-sport (only postgres) | epp (postgres + keycloak)
 # (COMPOSE_PROFILES in .env controls the default `up` set.)
 
 name: devinfra
@@ -12,7 +12,7 @@ services:
   # ───────────────────────── Databases ─────────────────────────
   postgres:
     image: paradedb/paradedb:latest
-    profiles: [all, fds, seengeem, e-sport]
+    profiles: [all, fds, seengeem, e-sport, epp]
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -35,7 +35,7 @@ services:
   # what makes DB provisioning survive existing volumes — ./initdb only runs once.
   postgres-init:
     image: paradedb/paradedb:latest
-    profiles: [all, fds, seengeem, e-sport]
+    profiles: [all, fds, seengeem, e-sport, epp]
     restart: "no"
     depends_on:
       postgres:
@@ -148,7 +148,7 @@ services:
   # ───────────────────────── Auth ─────────────────────────
   keycloak:
     image: quay.io/keycloak/keycloak:26.0
-    profiles: [all]
+    profiles: [all, epp]
     restart: unless-stopped
     command: ["start-dev"]
     environment:
