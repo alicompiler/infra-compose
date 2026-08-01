@@ -26,6 +26,10 @@ WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'e-sport')\gexec
 SELECT 'CREATE DATABASE epp'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'epp')\gexec
 
+-- ssn database.
+SELECT 'CREATE DATABASE ssn'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'ssn')\gexec
+
 -- epp: `rag` schema (connect into the epp DB, then switch back to postgres).
 \connect epp
 CREATE SCHEMA IF NOT EXISTS rag;

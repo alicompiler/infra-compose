@@ -3,7 +3,7 @@
 # Stop & keep data:                          docker compose down
 # Stop & wipe data:                          docker compose down -v
 #
-# Profiles: all (all services) | fds (only postgres) | seengeem (postgres + minio) | e-sport (only postgres) | epp (postgres + keycloak)
+# Profiles: all (all services) | fds (only postgres) | seengeem (postgres + minio) | e-sport (only postgres) | epp (postgres + keycloak) | ssn (postgres + minio)
 # (COMPOSE_PROFILES in .env controls the default `up` set.)
 
 name: devinfra
@@ -12,7 +12,7 @@ services:
   # ───────────────────────── Databases ─────────────────────────
   postgres:
     image: paradedb/paradedb:latest
-    profiles: [all, fds, seengeem, e-sport, epp]
+    profiles: [all, fds, seengeem, e-sport, epp, ssn]
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -35,7 +35,7 @@ services:
   # what makes DB provisioning survive existing volumes — ./initdb only runs once.
   postgres-init:
     image: paradedb/paradedb:latest
-    profiles: [all, fds, seengeem, e-sport, epp]
+    profiles: [all, fds, seengeem, e-sport, epp, ssn]
     restart: "no"
     depends_on:
       postgres:
@@ -171,7 +171,7 @@ services:
   # ───────────────────────── Storage ─────────────────────────
   minio:
     image: minio/minio:latest
-    profiles: [all, seengeem]
+    profiles: [all, seengeem, ssn]
     restart: unless-stopped
     command: ["server", "/data", "--console-address", ":9001"]
     environment:

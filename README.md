@@ -21,9 +21,10 @@ docker compose --profile fds up -d        # only postgres
 docker compose --profile seengeem up -d   # postgres + minio
 docker compose --profile e-sport up -d    # only postgres
 docker compose --profile epp up -d        # postgres + keycloak
+docker compose --profile ssn up -d        # postgres + minio
 ```
 
-Profiles: `all` (all services) · `fds` (only postgres) · `seengeem` (postgres + minio) · `e-sport` (only postgres) · `epp` (postgres + keycloak)
+Profiles: `all` (all services) · `fds` (only postgres) · `seengeem` (postgres + minio) · `e-sport` (only postgres) · `epp` (postgres + keycloak) · `ssn` (postgres + minio)
 
 All credentials, ports, and the default profile set live in `.env`. Edit there.
 
@@ -31,7 +32,7 @@ All credentials, ports, and the default profile set live in `.env`. Edit there.
 
 | Service            | Profile  | Connect / URL                          | Credentials (default)        |
 |--------------------|----------|----------------------------------------|------------------------------|
-| **Postgres** (ParadeDB) | all, fds, seengeem, e-sport, epp | `localhost:5432` | `dev` / `dev`, db `app`      |
+| **Postgres** (ParadeDB) | all, fds, seengeem, e-sport, epp, ssn | `localhost:5432` | `dev` / `dev`, db `app`      |
 | **MongoDB**        | all      | `localhost:27017`                      | `dev` / `dev`                |
 | **Redis**          | all      | `localhost:6379`                       | password `dev`               |
 | **Typesense**      | all      | `http://localhost:8108`                | API key `devkey`             |
@@ -40,7 +41,7 @@ All credentials, ports, and the default profile set live in `.env`. Edit there.
 | **RedisInsight**   | all      | http://localhost:5540                  | add db `redis:6379`, pass `dev` |
 | **Mongo Express**  | all      | http://localhost:8081                  | no auth                      |
 | **Keycloak**       | all, epp | http://localhost:8080                  | `admin` / `admin`            |
-| **MinIO (S3)**     | all, seengeem | API `localhost:9000`, UI http://localhost:9001 | `minioadmin` / `minioadmin` |
+| **MinIO (S3)**     | all, seengeem, ssn | API `localhost:9000`, UI http://localhost:9001 | `minioadmin` / `minioadmin` |
 | **Mailpit**        | all      | SMTP `localhost:1025`, UI http://localhost:8025 | no auth             |
 | **RabbitMQ**       | all      | AMQP `localhost:5672`, UI http://localhost:15672 | `dev` / `dev`       |
 | **Redpanda (Kafka)** | all    | bootstrap `localhost:19092`            | no auth                      |
